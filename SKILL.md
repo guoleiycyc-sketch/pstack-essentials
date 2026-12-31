@@ -1,11 +1,11 @@
 ---
 name: pstack-essentials
-description: Install and teach pstack (Poteto/Lauren Tan's rigorous AI-engineering skill pack) trimmed for non-programmers, on Claude Code or Tencent WorkBuddy. Use when the user mentions pstack, poteto, 土豆姐技能包, or WorkBuddy 技能; wants to install, update, or clean up pstack; asks what /poteto-mode or any pstack command does; wants their AI to work more rigorously (verify before claiming done, sharpen prompts before delegating, layered docs, decision trails); or wants AI decisions to follow their own principles and goals — even if they never say "pstack" and just say "帮我装那个土豆姐的技能包"、"让 AI 干活靠谱点"、"为什么 AI 老理解歪我的意思". Covers scripted install (19 workflow skills + 24 principles), command lookup and teaching, and the principles/goals/empirical-research decision framework.
+description: Install and teach pstack (a rigorous AI-engineering skill pack) trimmed for non-programmers, on Claude Code or Tencent WorkBuddy. Use when the user mentions pstack or pstack 技能包; wants to install, update, or clean up pstack; asks what /poteto-mode or any pstack command does; wants their AI to work more rigorously (verify before claiming done, sharpen prompts before delegating, layered docs, decision trails); or wants AI decisions to follow their own principles and goals — even if they never say "pstack" and just say "帮我装那个技能包"、"让 AI 干活靠谱点"、"为什么 AI 老理解歪我的意思". Covers scripted install (19 workflow skills + 24 principles), command lookup and teaching, and the principles/goals/empirical-research decision framework.
 ---
 
 # pstack 精华版（非编程人员）
 
-pstack 是 Meta / Netflix / Cursor 工程师、React 核心团队成员 Lauren Tan（poteto）开源的 AI 工作纪律技能库。本技能把它装进用户的 agent 工具（支持 Claude Code 与腾讯 WorkBuddy），并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 上另有 1 个后台子代理）。**裁剪结果已随本包内置（`pstack/` 目录），安装为纯本地拷贝——零网络依赖、无需 git，也不依赖上游仓库的可用性。**
+pstack 是一个开源的 AI 工作纪律技能库（上游信息见 `NOTICE.md`）。本技能把它装进用户的 agent 工具（支持 Claude Code 与腾讯 WorkBuddy），并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 上另有 1 个后台子代理）。**裁剪结果已随本包内置（`pstack/` 目录），安装为纯本地拷贝——零网络依赖、无需 git，也不依赖上游仓库的可用性。**
 
 裁剪逻辑：原版 60 个技能约三分之二是代码工程专用（修 bug、性能调优、代码验证）。留下的部分覆盖四类非编程高频场景——把需求想清（sharpen / reframe / in-your-own-words）、把话写好（technical-writing / unslop / bro）、把进度接住（ketchup / recall / show-me-your-work）、把经验留住（reflect）。
 
@@ -79,7 +79,7 @@ ls ~/.workbuddy/skills | grep -c '^principle-'    # 期望 24
 
 ## 进阶：让 AI 按用户的品味做决策
 
-Lauren Tan 在 2026-12 的推文（271 万浏览）中提出：普通人只需要三个基础技能——定原则、定目标、拿实证检验新想法——积累够了 AI 就能按你的品味自主决策。完整心法与两份现成模板（`PRINCIPLES.md`、`GOALS.md`）在 `references/decision-framework.md`。
+一套被反复验证的精简决策方法：只需要三个基础件——**定原则、定目标、拿实证检验新想法**——积累够了，AI 就能按用户的品味自主决策，不再盲从乱改。完整心法与两份现成模板（`PRINCIPLES.md`、`GOALS.md`）在 `references/decision-framework.md`。
 
 当用户表达"AI 老是不合我意"、"想让它自己拿主意但又怕跑偏"时，读取该文件并带用户落地：`PRINCIPLES.md` 与 `GOALS.md` 两份文件放进项目根目录（WorkBuddy 用户放在其工作区根目录）。然后给 AI 立一条自检规则——宿主支持项目规则文件的（如 Claude Code 的 CLAUDE.md），在里面加一句"任何产出先对照这两份文件自检"；不支持的项目级规则的宿主，把这两份文件的路径告知 AI 并要求它任何产出先对照自检。不需要编程。
 
@@ -92,5 +92,4 @@ Lauren Tan 在 2026-12 的推文（271 万浏览）中提出：普通人只需�
 
 ## 溯源与许可
 
-- 本包 `pstack/` 目录为 pstack 上游的裁剪副本：来源、同步日期与 MIT 再分发许可见 `NOTICE.md`（随附 `pstack/LICENSE`）
-- 三件套理念出处：poteto 于 2026-12 发布的推文；其原版技能未公开发布，本技能中的落地方法为独立实现
+- 本包 `pstack/` 目录为 pstack 上游的裁剪副本：来源、同步日期与 MIT 再分发许可统一见 `NOTICE.md`（随附 `pstack/LICENSE`）

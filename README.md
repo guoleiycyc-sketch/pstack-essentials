@@ -1,10 +1,10 @@
 # pstack-essentials
 
-**非编程人员版的 [pstack](https://github.com/cursor/plugins/pstack) 安装器与使用教练**——把 Cursor 工程师 Lauren Tan（poteto）开源的 AI 工作纪律技能库，装进你的 Claude Code 或腾讯 WorkBuddy，并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 另含 1 个后台子代理）。
+**非编程人员版的 [pstack](https://github.com/cursor/plugins/pstack) 安装器与使用教练**——把开源 AI 工作纪律技能库 pstack 装进你的 Claude Code 或腾讯 WorkBuddy，并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 另含 1 个后台子代理）。
 
 **自包含，开箱即装**：裁剪后的全部技能已随本仓库分发（`pstack/` 目录，来源与许可见 [NOTICE.md](NOTICE.md)）——安装是纯本地拷贝，不需要联网拉取任何外部仓库，也无需 git。
 
-> 致 AI 助手：本仓库是一个 Agent Skill 包。你的用户说"帮我装 pstack / 土豆姐的技能包"、"让 AI 干活靠谱点"，或问 pstack 命令怎么用时，读取 `SKILL.md` 并按其流程执行；命令速查在 `references/commands.md`，决策心法在 `references/decision-framework.md`。
+> 致 AI 助手：本仓库是一个 Agent Skill 包。你的用户说"帮我装 pstack"、"让 AI 干活靠谱点"，或问 pstack 命令怎么用时，读取 `SKILL.md` 并按其流程执行；命令速查在 `references/commands.md`，决策心法在 `references/decision-framework.md`。
 
 ## 它解决什么问题
 
@@ -39,6 +39,5 @@ npx skills add guoleiycyc-sketch/pstack-essentials
 
 ## 溯源与许可
 
-- pstack 原版：[cursor/plugins/pstack](https://github.com/cursor/plugins/pstack)（Lauren Tan 维护）；本包 `pstack/` 为其裁剪副本，**来源、同步日期与再分发许可统一见 [NOTICE.md](NOTICE.md)**
+- pstack 原版：[cursor/plugins/pstack](https://github.com/cursor/plugins/pstack)；本包 `pstack/` 为其裁剪副本，**来源、同步日期与再分发许可统一见 [NOTICE.md](NOTICE.md)**
 - 包壳部分（SKILL.md、脚本、参考文档）为独立整理，遵循根目录 LICENSE（MIT）
-- 三件套理念出自 poteto 2026-12 推文（原版技能未公开），落地方法为独立实现
