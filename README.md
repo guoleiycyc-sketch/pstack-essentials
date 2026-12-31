@@ -31,10 +31,7 @@ npx skills add guoleiycyc-sketch/pstack-essentials
 
 ## 双宿主支持
 
-| 宿主 | pstack 安装位置 | 子代理 |
-|---|---|---|
-| Claude Code | 项目级 `.claude/skills/` | `poteto-agent` ✓ |
-| 腾讯 WorkBuddy | 全局 `~/.workbuddy/skills/` | 无此机制，不安装；主入口照常工作 |
+支持 Claude Code（项目级安装）与腾讯 WorkBuddy（全局安装）——安装位置、生效方式与已知差异见 `SKILL.md` 的「安装流程」一节，安装脚本 `scripts/install.sh` 自动区分（`--workbuddy` 参数）。
 
 ## 进阶：让 AI 按你的品味做决策
 
@@ -42,6 +39,6 @@ npx skills add guoleiycyc-sketch/pstack-essentials
 
 ## 溯源与许可
 
-- pstack 原版：[cursor/plugins/pstack](https://github.com/cursor/plugins/pstack)（Lauren Tan 维护）；本包 `pstack/` 目录为其副本（经非编程场景裁剪），来源、同步日期与再分发许可见 [NOTICE.md](NOTICE.md)（MIT，版权所有 (c) 2026 Lauren Tan）
-- 本包的包壳部分（SKILL.md、脚本、参考文档、决策框架）为独立整理，遵循根目录 LICENSE（MIT）
-- 三件套理念出自 poteto 2026-12 推文；其原版技能未公开发布，本文落地方法为独立实现
+- pstack 原版：[cursor/plugins/pstack](https://github.com/cursor/plugins/pstack)（Lauren Tan 维护）；本包 `pstack/` 为其裁剪副本，**来源、同步日期与再分发许可统一见 [NOTICE.md](NOTICE.md)**
+- 包壳部分（SKILL.md、脚本、参考文档）为独立整理，遵循根目录 LICENSE（MIT）
+- 三件套理念出自 poteto 2026-12 推文（原版技能未公开），落地方法为独立实现

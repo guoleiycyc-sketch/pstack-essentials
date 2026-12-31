@@ -94,6 +94,5 @@ Lauren Tan 在 2026-12 的推文（271 万浏览）中提出：普通人只需�
 
 ## 溯源与许可
 
-- 原版：`github.com/cursor/plugins/pstack`（Lauren Tan 维护）；本包 `pstack/` 目录为其副本（经裁剪），来源与再分发许可见 `NOTICE.md` 与随附的 `pstack/LICENSE`
-- 原安装源（自包含后已不再需要）：`github.com/backnotprop/pstack`（与上游同步的独立镜像，MIT 许可）
+- 本包 `pstack/` 目录为 pstack 上游的裁剪副本：来源、同步日期与 MIT 再分发许可见 `NOTICE.md`（随附 `pstack/LICENSE`）
 - 三件套理念出处：poteto 于 2026-12 发布的推文；其原版技能未公开发布，本技能中的落地方法为独立实现
