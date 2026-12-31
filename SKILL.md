@@ -5,7 +5,7 @@ description: Install and teach pstack (Poteto/Lauren Tan's rigorous AI-engineeri
 
 # pstack 精华版（非编程人员）
 
-pstack 是 Meta / Netflix / Cursor 工程师、React 核心团队成员 Lauren Tan（poteto）开源的 AI 工作纪律技能库。本技能把它装进用户的 agent 工具（支持 Claude Code 与腾讯 WorkBuddy），并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 上另有 1 个后台子代理）。
+pstack 是 Meta / Netflix / Cursor 工程师、React 核心团队成员 Lauren Tan（poteto）开源的 AI 工作纪律技能库。本技能把它装进用户的 agent 工具（支持 Claude Code 与腾讯 WorkBuddy），并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 上另有 1 个后台子代理）。**裁剪结果已随本包内置（`pstack/` 目录），安装为纯本地拷贝——零网络依赖、无需 git，也不依赖上游仓库的可用性。**
 
 裁剪逻辑：原版 60 个技能约三分之二是代码工程专用（修 bug、性能调优、代码验证）。留下的部分覆盖四类非编程高频场景——把需求想清（sharpen / reframe / in-your-own-words）、把话写好（technical-writing / unslop / bro）、把进度接住（ketchup / recall / show-me-your-work）、把经验留住（reflect）。
 
@@ -35,7 +35,7 @@ bash "<本技能目录>/scripts/install.sh"
 bash "<本技能目录>/scripts/install.sh" --workbuddy
 ```
 
-脚本做四件事：浅克隆镜像仓 `backnotprop/pstack` → 拷贝全部技能 → 按白名单删除程序员专用技能 → 清理临时文件。白名单制（而非黑名单）是有意的：上游未来新增的工程师技能默认不会混进来，保持纯净。
+脚本把本包 `pstack/` 目录内置的技能副本拷入宿主对应位置并核对数量。内容随包分发：安装不需要网络与 git，版本即本包版本。副本的来源与许可见包内 `NOTICE.md`。
 
 WorkBuddy 的替代装法（用户不想跑脚本时）：直接在本技能目录打 ZIP，WorkBuddy 技能面板「添加技能 → 上传技能」拖入即可——但上传的是本技能包本身，pstack 各技能仍需执行脚本安装。
 
@@ -52,7 +52,7 @@ ls ~/.workbuddy/skills | grep -vc '^principle-'   # 期望 19
 ls ~/.workbuddy/skills | grep -c '^principle-'    # 期望 24
 ```
 
-数字对不上时读脚本输出定位；典型失败原因是网络无法访问 GitHub，此时改用手动兜底：让用户在浏览器下载 `https://github.com/backnotprop/pstack` 的 ZIP，解压后把 `skills/` 下的目录按上述白名单手工拷入对应位置。
+数字对不上时读脚本输出定位；典型失败原因是技能包副本不完整（如手动下载 ZIP 时漏了 `pstack/` 目录），补齐副本后重跑。
 
 **第 3 步：提示生效条件**
 
@@ -87,12 +87,13 @@ Lauren Tan 在 2026-12 的推文（271 万浏览）中提出：普通人只需�
 
 ## 维护
 
-- **更新**：重跑安装脚本即可（白名单会重新裁剪，同步到上游最新）
-- **恢复单个被裁剪的技能**：克隆仓库后从 `skills/<名字>` 拷回对应技能目录，重启宿主生效
+- **用户侧更新**：获取本包新版本后重跑安装脚本即可，脚本以新副本覆盖宿主技能
+- **维护者同步上游**：跑 `scripts/sync-upstream.sh`（从镜像仓拉取、按白名单裁剪、同步上游 LICENSE），diff 确认后发新 release
+- **恢复单个未收录技能**：见 `NOTICE.md` 的上游地址，从上游拷回对应目录，重启宿主生效
 - **卸载**：Claude Code 删除项目的 `.claude/skills/` 与 `.claude/agents/`；WorkBuddy 删除 `~/.workbuddy/skills/` 下由本脚本安装的技能目录。均无残留
 
 ## 溯源与许可
 
-- 原版：`github.com/cursor/plugins/pstack`（Lauren Tan 维护）
-- 安装源：`github.com/backnotprop/pstack`（与上游同步的独立镜像，MIT 许可）
+- 原版：`github.com/cursor/plugins/pstack`（Lauren Tan 维护）；本包 `pstack/` 目录为其副本（经裁剪），来源与再分发许可见 `NOTICE.md` 与随附的 `pstack/LICENSE`
+- 原安装源（自包含后已不再需要）：`github.com/backnotprop/pstack`（与上游同步的独立镜像，MIT 许可）
 - 三件套理念出处：poteto 于 2026-12 发布的推文；其原版技能未公开发布，本技能中的落地方法为独立实现
