@@ -1,4 +1,4 @@
-# pstack-essentials
+# 靠谱栈 · pstack-essentials
 
 **非编程人员版的 [pstack](https://github.com/cursor/plugins/pstack) 安装器与使用教练**——把开源 AI 工作纪律技能库 pstack 装进你的 Claude Code 或腾讯 WorkBuddy，并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 另含 1 个后台子代理）。
 

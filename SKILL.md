@@ -3,7 +3,7 @@ name: pstack-essentials
 description: Install and teach pstack (a rigorous AI-engineering skill pack) trimmed for non-programmers, on Claude Code or Tencent WorkBuddy. Use when the user mentions pstack or pstack 技能包; wants to install, update, or clean up pstack; asks what /poteto-mode or any pstack command does; wants their AI to work more rigorously (verify before claiming done, sharpen prompts before delegating, layered docs, decision trails); or wants AI decisions to follow their own principles and goals — even if they never say "pstack" and just say "帮我装那个技能包"、"让 AI 干活靠谱点"、"为什么 AI 老理解歪我的意思". Covers scripted install (19 workflow skills + 24 principles), command lookup and teaching, and the principles/goals/empirical-research decision framework.
 ---
 
-# pstack 精华版（非编程人员）
+# 靠谱栈（pstack 精华版 · 非编程人员）
 
 pstack 是一个开源的 AI 工作纪律技能库（上游信息见 `NOTICE.md`）。本技能把它装进用户的 agent 工具（支持 Claude Code 与腾讯 WorkBuddy），并裁剪为非编程工作真正用得上的子集：**19 个工作流技能 + 24 条工程原则**（Claude Code 上另有 1 个后台子代理）。**裁剪结果已随本包内置（`pstack/` 目录），安装为纯本地拷贝——零网络依赖、无需 git，也不依赖上游仓库的可用性。**
 
